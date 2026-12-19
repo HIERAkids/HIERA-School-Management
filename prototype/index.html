@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HIERA | Daily Accounts</title><link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="brand">HIERA <span>School Management</span></div><span class="pill">Prototype · fictional data only</span></header>
+<main>
+<section class="intro"><div><h1>Daily school accounts</h1><p>Record, review and reconcile school income and expenses in PKR.</p></div><button id="seed" class="secondary">Load fictional examples</button></section>
+<aside class="notice">Demo only. Records stay in this browser; review controls are simulated. Do not enter real financial or personal data.</aside>
+<section class="panel"><div class="sectionTitle"><h2>Monthly overview</h2><div class="filters"><label>School<select id="school"><option value="all">Both schools</option><option value="halli">Halli</option><option value="hsc">Abbottabad HSC</option></select></label><label>Month<input id="month" type="month"></label></div></div>
+<div class="metrics" id="metrics"></div><p id="statusline" class="muted"></p></section>
+<div class="layout"><section class="panel"><h2>New transaction</h2><form id="entry">
+<label>School<select name="school" required><option value="halli">Halli — Public School</option><option value="hsc">Abbottabad — HSC</option></select></label>
+<div class="pair"><label>Date<input name="date" type="date" required></label><label>Type<select name="type"><option value="income">Income</option><option value="expense">Expense</option></select></label></div>
+<label>Category<select name="category" required></select></label>
+<div class="pair"><label>Amount (PKR)<input name="amount" inputmode="decimal" placeholder="0.00" required></label><label>Payment method<select name="method"><option>Cash</option><option>Bank</option><option>Mobile transfer</option></select></label></div>
+<label>Receipt / voucher reference<input name="reference" maxlength="80" required placeholder="DEMO-001"></label>
+<label>Note (optional)<textarea name="memo" maxlength="160" rows="2" placeholder="Fictional description only"></textarea></label>
+<button type="submit">Submit for review</button></form><p id="message" role="status" aria-live="polite"></p></section>
+<section class="panel"><div class="sectionTitle"><h2>Transaction register</h2><button id="export" class="secondary">Export CSV</button></div><div id="register"></div></section></div>
+<section class="panel"><div class="sectionTitle"><h2>Daily WhatsApp summary</h2><label>Reporting date<input type="date" id="reportDate"></label></div><p class="muted">Copy fictional totals for each school. No messages are sent automatically.</p><pre id="daily"></pre><button class="secondary" id="copy">Copy summary</button><p id="copyMessage" role="status"></p></section>
+</main><footer>HIERA · Financial monitoring prototype</footer><script type="module" src="app.mjs"></script></body></html>
